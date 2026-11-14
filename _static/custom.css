@@ -4,15 +4,15 @@ html {
 }
 
 [data-theme="light"] {
-    --color-bg: #FCFAEE;
-    --color-fg: #333333;
+    --color-bg: papayawhip;
+    --color-fg: black;
     --color-link: #384B70;
     --color-link-hover: #B8001F;
     --color-link-visited: #551a8b;
     --color-navbar-bg: #4d4545;
     --color-navbar-fg: #FCFAEE;
     --color-footer-bg: #4d4545;
-    --color-heading-fg: #B8001F;
+    --color-heading-fg: maroon;
     --color-highlight-pre-bg: lightyellow;
     --color-highlight-pre-fg: #333;
     --color-highlight-pre-border: brown;
@@ -26,6 +26,7 @@ html {
     --color-table-border: #333333;
     --color-div-border: #cebebe;
     --color-div-border-angle: #9a8787;
+    --color-table-thead-bg: rosybrown;
  }
  
  [data-theme="dark"] {
@@ -72,7 +73,7 @@ div.body p {
     padding: 0px 20px;
 }
 
-div.body div[class^="highlight-"] {
+div.body div[class^="highlight-"], div.body table {
     margin: 20px;
 }
 
@@ -151,11 +152,15 @@ section {
     /*border-bottom: 2px solid #0f0;*/
 }
 
+table.docutils th {
+    font-style: italic !important;
+    text-transform: none !important;
+}
+
 div.sphinxsidebarwrapper {
     /*border: 1px solid #384B70;*/
     border: 0px!important;
 }
-
 
 .admonition {
     color: #333;
