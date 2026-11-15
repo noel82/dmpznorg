@@ -13,7 +13,6 @@ Stay tuned!
 ```{include} recent_posts.md
 ```
 </div>
-<div class="flex-item last"></div>
 </div>
 <div style="clear:both;margin-bottom:25px"></div>
 
