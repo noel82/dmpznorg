@@ -1,4 +1,20 @@
 # Blog index
+# [One year ago](/blog/2026/20261129_one_year_ago.md)
+*Posted on 29/11/2026 by lbz*\
+*Tags: [personal](search:search.html?q=personal), [blog](search:search.html?q=blog)*
+
+&nbsp;
+
+
+
+Exactly one year ago we had to say goodbye to our soul dog.  
+In the last year we tried to fill the emptiness of a quieter life.  
+
+
+[Continue reading...](/blog/2026/20261129_one_year_ago.md) 
+
+ 
+
 # [Patch the planet (and fuck the internet?)](/blog/2026/20261022_patch_planet_fuck_internet.md)
 *Posted on 22/10/2026 by lbz*\
 *Tags: [blog](search:search.html?q=blog), [php](search:search.html?q=php), [bug](search:search.html?q=bug), [cve](search:search.html?q=cve), [ai](search:search.html?q=ai), [doomed](search:search.html?q=doomed)*
