@@ -6,9 +6,9 @@ html {
 [data-theme="light"] {
     --color-bg: papayawhip;
     --color-fg: black;
-    --color-link: #384B70;
+    --color-link: maroon;
     --color-link-hover: #B8001F;
-    --color-link-visited: #551a8b;
+    --color-link-visited: saddlebrown;
     --color-navbar-bg: #4d4545;
     --color-navbar-fg: #FCFAEE;
     --color-footer-bg: #4d4545;
@@ -132,7 +132,7 @@ body, div.body {
 a, a:link, a:active {
     color: var(--color-link);
     background-color: transparent;
-    text-decoration: none!important;
+    text-decoration: underline;
 }
 
 a:visited {
