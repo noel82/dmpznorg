@@ -1,0 +1,35 @@
+---
+title: Garbage Collection (and PHP)
+author: lbz
+date: 2026-10-11
+tags: blog, php, garbage
+---
+
+# Garbage Collection (and PHP)
+
+When we talk about garbage collection in programming languages we refer to an automated memory management that frees memory used by objects no longer needed for a program. 
+In case of no garbage collection (as in C or C++) memory must be manually allocated and freed, trying to avoid memory leaks.
+
+<!-- more -->
+
+Every object tracks and counts how many variables point to it: when the count hits zero, the memory is freed. Plus, the collector periodically checks for objects unmarked and unreachable, deleting them from memory.  
+
+In PHP garbage collection uses reference counting and the cyclic garbage collector.
+In the first case, variables are stored in internal structures called ```oval```containers, which hold variable’s properties and a ```refcount``` (reference count). The moment ```refcount``` drops to zero, PHP frees that memory.   
+  
+If two objects or arrays reference each other, reference counting fails, so when ```zval refcount``` decreases, PHP flags it as a possibile root of a cycle, placing it in the root buffer.  
+  
+When the root buffer fills up, PHP triggers its cycle collecting algorithm.
+The collector simulates removing references within the buffer and any items whose ```refcount```drops to zero are freed from memory.  
+  
+In the ```php.ini``` configuration file, the directive that controls memory garbage is ```zend.enable_gc```, which is toggle at runtime using ```gc_enable()``` and ```gc_disable()``` functions. Other ```gc_``` directives control the deletion of session files from disk.  
+  
+You can find the details on [PHP GC Manual](https://www.php.net/manual/en/features.gc.php). 
+
+
+
+  
+  
+  
+  
+ 

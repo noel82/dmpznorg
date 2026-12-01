@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_static/favicon.png" sizes="32x32" rel="icon" type="image/png">
+    <title>Garbage Collection (and PHP) &#8212; Dumpzone</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/traditional.css?v=608ddc6c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=99680d61" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/custom.js?v=d2b84c69"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+    <li class="nav-item"><a href="/" style="text-decoration: none;"><img src="../../_static/dmpzn-logo.gif" width="18" align="left" style="margin-right:10px" /> dmpzn.org</a></li>
+   
+
+        <li class="nav-item nav-item-this"><a href="">Garbage Collection (and PHP)</a></li>    
+    <li class="nav-item right" style="margin-right: 10px;"><a class="no-style" title="Change theme (or press Ctrl+t on your keyboard)" href="#" data-theme-toggle aria-label=""></a></li>
+    <li class="nav-item right">&nbsp; | &nbsp;</li>
+    <li class="nav-item right"><a href="/blog/">Blog</a></li>
+    <li class="nav-item right">&nbsp; | &nbsp;</li>
+    <li class="nav-item right"><a href="/about.html">About</a></li>
+    <!--   --> 
+
+      </ul>
+    </div>
+    
+    
+    
+    
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="garbage-collection-and-php">
+<h1>Garbage Collection (and PHP)<a class="headerlink" href="#garbage-collection-and-php" title="Link to this heading">¶</a></h1>
+<p><em>Posted on 11/10/2026 by lbz</em><br />
+<em>Tags: <a href="/search.html?q=blog">blog</a>, <a href="/search.html?q=php">php</a>, <a href="/search.html?q=garbage">garbage</a></em></p>
+<p>&nbsp;</p><p>When we talk about garbage collection in programming languages we refer to an automated memory management that frees memory used by objects no longer needed for a program.
+In case of no garbage collection (as in C or C++) memory must be manually allocated and freed, trying to avoid memory leaks.</p>
+<!-- more -->
+<p>Every object tracks and counts how many variables point to it: when the count hits zero, the memory is freed. Plus, the collector periodically checks for objects unmarked and unreachable, deleting them from memory.</p>
+<p>In PHP garbage collection uses reference counting and the cyclic garbage collector.
+In the first case, variables are stored in internal structures called <code class="docutils literal notranslate"><span class="pre">oval</span></code>containers, which hold variable’s properties and a <code class="docutils literal notranslate"><span class="pre">refcount</span></code> (reference count). The moment <code class="docutils literal notranslate"><span class="pre">refcount</span></code> drops to zero, PHP frees that memory.</p>
+<p>If two objects or arrays reference each other, reference counting fails, so when <code class="docutils literal notranslate"><span class="pre">zval</span> <span class="pre">refcount</span></code> decreases, PHP flags it as a possibile root of a cycle, placing it in the root buffer.</p>
+<p>When the root buffer fills up, PHP triggers its cycle collecting algorithm.
+The collector simulates removing references within the buffer and any items whose <code class="docutils literal notranslate"><span class="pre">refcount</span></code>drops to zero are freed from memory.</p>
+<p>In the <code class="docutils literal notranslate"><span class="pre">php.ini</span></code> configuration file, the directive that controls memory garbage is <code class="docutils literal notranslate"><span class="pre">zend.enable_gc</span></code>, which is toggle at runtime using <code class="docutils literal notranslate"><span class="pre">gc_enable()</span></code> and <code class="docutils literal notranslate"><span class="pre">gc_disable()</span></code> functions. Other <code class="docutils literal notranslate"><span class="pre">gc_</span></code> directives control the deletion of session files from disk.</p>
+<p>You can find the details on <a class="reference external" href="https://www.php.net/manual/en/features.gc.php">PHP GC Manual</a>.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<h3><a href="../../index.html">Table of Contents</a></h3>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+    <li class="nav-item"><a href="/" style="text-decoration: none;"><img src="../../_static/dmpzn-logo.gif" width="18" align="left" style="margin-right:10px" /> dmpzn.org</a></li>
+   
+
+        <li class="nav-item nav-item-this"><a href="">Garbage Collection (and PHP)</a></li>    
+    <li class="nav-item right" style="margin-right: 10px;"><a class="no-style" title="Change theme (or press Ctrl+t on your keyboard)" href="#" data-theme-toggle aria-label=""></a></li>
+    <li class="nav-item right">&nbsp; | &nbsp;</li>
+    <li class="nav-item right"><a href="/blog/">Blog</a></li>
+    <li class="nav-item right">&nbsp; | &nbsp;</li>
+    <li class="nav-item right"><a href="/about.html">About</a></li>
+    <!--   --> 
+
+      </ul>
+    </div>
+  <div class="footer" role="contentinfo">
+   dmpzn.org - <em><updtimestamp>Last updated on 01/12/2026</updtimestamp></em>
+  </div>
+
+  </body>
+</html>

@@ -2,6 +2,8 @@
 nosearch: true
 ---
 
+11/10/2026 - [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
+
 29/11/2026 - [One year ago](/blog/2026/20261129_one_year_ago.md)
 
 22/10/2026 - [Patch the planet (and fuck the internet?)](/blog/2026/20261022_patch_planet_fuck_internet.md)

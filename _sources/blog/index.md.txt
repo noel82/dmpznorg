@@ -1,4 +1,19 @@
 # Blog index
+# [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
+*Posted on 11/10/2026 by lbz*\
+*Tags: [blog](search:search.html?q=blog), [php](search:search.html?q=php), [garbage](search:search.html?q=garbage)*
+
+&nbsp;
+
+
+
+When we talk about garbage collection in programming languages we refer to an automated memory management that frees memory used by objects no longer needed for a program. 
+In case of no garbage collection (as in C or C++) memory must be manually allocated and freed, trying to avoid memory leaks.
+
+[Continue reading...](/blog/2026/20261201_garbage_collection.md) 
+
+ 
+
 # [One year ago](/blog/2026/20261129_one_year_ago.md)
 *Posted on 29/11/2026 by lbz*\
 *Tags: [personal](search:search.html?q=personal), [blog](search:search.html?q=blog)*
