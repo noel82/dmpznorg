@@ -1,7 +1,7 @@
 ---
 title: Garbage Collection (and PHP)
 author: lbz
-date: 2026-10-11
+date: 2026-12-01
 tags: blog, php, garbage
 ---
 

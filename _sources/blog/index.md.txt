@@ -1,6 +1,6 @@
 # Blog index
 # [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
-*Posted on 11/10/2026 by lbz*\
+*Posted on 01/12/2026 by lbz*\
 *Tags: [blog](search:search.html?q=blog), [php](search:search.html?q=php), [garbage](search:search.html?q=garbage)*
 
 &nbsp;

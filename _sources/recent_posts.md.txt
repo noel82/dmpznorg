@@ -2,7 +2,7 @@
 nosearch: true
 ---
 
-11/10/2026 - [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
+01/12/2026 - [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
 
 29/11/2026 - [One year ago](/blog/2026/20261129_one_year_ago.md)
 
