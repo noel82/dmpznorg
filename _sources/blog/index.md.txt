@@ -1,4 +1,18 @@
 # Blog index
+# [Bye 2026](/blog/2026/20261231_bye_2026.md)
+*Posted on 31/12/2026 by lbz*\
+*Tags: [personal](search:search.html?q=personal), [blog](search:search.html?q=blog), [2027](search:search.html?q=2027)*
+
+&nbsp;
+
+
+
+2026 was not easy at all—if anything, perhaps even worse than the year before. I had to face the reality of things: physical exhaustion, and a job that never ceases to amaze me with its sheer stupidity.   
+
+[Continue reading...](/blog/2026/20261231_bye_2026.md) 
+
+ 
+
 # [Garbage Collection (and PHP)](/blog/2026/20261201_garbage_collection.md)
 *Posted on 01/12/2026 by lbz*\
 *Tags: [blog](search:search.html?q=blog), [php](search:search.html?q=php), [garbage](search:search.html?q=garbage)*
